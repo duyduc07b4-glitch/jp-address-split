@@ -3,10 +3,10 @@
 **Split Japanese addresses into structured parts — postal code, prefecture, city, town, block numbers and building — with zero dependencies.**
 
 ```text
-〒902-0075 沖縄県那覇市字国場700-5
+〒100-0001 東京都千代田区千代田1-1-1
         ↓
-{ postalCode: "902-0075", prefecture: "沖縄県", city: "那覇市",
-  town: "国場", banchi: 700, go: 5, uncertain: false }
+{ postalCode: "100-0001", prefecture: "東京都", city: "千代田区",
+  town: "千代田", chome: 1, banchi: 1, go: 1, uncertain: false }
 ```
 
 ![node](https://img.shields.io/badge/node-%3E%3D18-green)
@@ -33,7 +33,7 @@ zero-dependency heuristic parser that runs anywhere Node ≥ 18 runs.
 
 ```bash
 # One address
-npx jp-address-split "〒902-0075 沖縄県那覇市字国場700-5"
+npx jp-address-split "〒100-0001 東京都千代田区千代田1-1-1"
 
 # A file of addresses (one per line) -> one JSON object per line
 jp-address-split < addresses.txt
@@ -70,11 +70,11 @@ splitAddress('東京都新宿区西新宿2丁目8番1号');
   Tokyo's 23 special wards, ordinary cities — including names that
   contain 市 or 町 themselves （市川市， 大町市 stay whole).
 - **Number blocks** in every common notation: `1-1-1`, `1丁目1-1`,
-  `2丁目3番5号`, `700番地5`, and kanji numerals (`二丁目八番一号`) —
+  `2丁目3番5号`, `123番地4`, and kanji numerals (`二丁目八番一号`) —
   converted only inside the number block, so town names like 一番町 are
   never rewritten.
 - **Full-width digits** (`１－１－１`) are normalised to half-width.
-- **大字/字 prefixes** are stripped from the town （字国場 → 国場）.
+- **大字/字 prefixes** are stripped from the town （字安里 → 安里）.
 - **Building parts**: building name, floor (`3階` / `2F`) and room
   (`101号室`) are split off the end.
 
