@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // jp-address-split CLI.
 //
-//   jp-address-split "〒902-0075 沖縄県那覇市字国場700-5"   one address -> JSON
+//   jp-address-split "〒100-0001 東京都千代田区千代田1-1-1"   one address -> JSON
 //   jp-address-split < addresses.txt                      one JSON per line
 //   jp-address-split --csv customers.csv                  CSV + split columns
 //   jp-address-split --csv customers.csv --column 住所 --out split.csv

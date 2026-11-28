@@ -1,7 +1,7 @@
 // jp-address-split — heuristic parser for Japanese postal addresses.
 //
 // Splits a single-line address such as
-//   〒902-0075 沖縄県那覇市字国場700-5
+//   〒100-0001 東京都千代田区千代田1-1-1
 // into structured parts: postal code, prefecture, city/ward/town,
 // town name, chome / banchi / go, building, floor and room.
 //
@@ -247,7 +247,7 @@ export function splitAddress(input) {
   result.chome = tail.chome;
   result.banchi = tail.banchi;
   result.go = tail.go;
-  // Strip the 大字/字 prefix from the town name (字国場 → 国場).
+  // Strip the 大字/字 prefix from the town name (字安里 → 安里).
   result.town = tail.town ? tail.town.replace(/^大字/, '').replace(/^字/, '') || null : null;
   if (!result.town && result.city) issues.push('town not found');
   if (result.banchi == null) issues.push('street number (banchi) not found');
