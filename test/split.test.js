@@ -24,25 +24,25 @@ test('postal code with 〒 and hyphen', () => {
 });
 
 test('postal code as 7 digits without hyphen', () => {
-  const r = splitAddress('〒9020075 沖縄県那覇市字国場700-5');
-  assert.equal(r.postalCode, '902-0075');
+  const r = splitAddress('〒9000000 沖縄県那覇市字安里123-4');
+  assert.equal(r.postalCode, '900-0000');
   assert.equal(r.prefecture, '沖縄県');
   assert.equal(r.city, '那覇市');
 });
 
 test('bare postal code before a prefecture name', () => {
-  const r = splitAddress('902-0075 沖縄県那覇市字国場700-5');
-  assert.equal(r.postalCode, '902-0075');
+  const r = splitAddress('900-0000 沖縄県那覇市字安里123-4');
+  assert.equal(r.postalCode, '900-0000');
   assert.equal(r.city, '那覇市');
 });
 
 test('Okinawa address: 字 prefix is stripped from the town', () => {
-  const r = splitAddress('〒902-0075 沖縄県那覇市字国場700-5');
+  const r = splitAddress('〒900-0000 沖縄県那覇市字安里123-4');
   assert.equal(r.prefecture, '沖縄県');
   assert.equal(r.city, '那覇市');
-  assert.equal(r.town, '国場');
-  assert.equal(r.banchi, 700);
-  assert.equal(r.go, 5);
+  assert.equal(r.town, '安里');
+  assert.equal(r.banchi, 123);
+  assert.equal(r.go, 4);
   assert.equal(r.uncertain, false);
 });
 
@@ -84,10 +84,10 @@ test('full-width digits and full-width hyphen are normalised', () => {
 });
 
 test('banchi/go written with 番地 and 号', () => {
-  const r = splitAddress('沖縄県那覇市国場700番地5');
-  assert.equal(r.town, '国場');
-  assert.equal(r.banchi, 700);
-  assert.equal(r.go, 5);
+  const r = splitAddress('沖縄県那覇市安里123番地4');
+  assert.equal(r.town, '安里');
+  assert.equal(r.banchi, 123);
+  assert.equal(r.go, 4);
 });
 
 test('chome/banchi/go written with 丁目・番・号', () => {

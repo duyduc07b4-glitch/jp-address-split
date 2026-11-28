@@ -24,12 +24,12 @@ test('CLI: one address argument prints JSON', () => {
 });
 
 test('CLI: stdin lines produce one JSON object per line', () => {
-  const out = run([], '東京都渋谷区代々木1-1-1\n沖縄県那覇市字国場700-5\n');
+  const out = run([], '東京都渋谷区代々木1-1-1\n沖縄県那覇市字安里123-4\n');
   const lines = out.trim().split('\n').map((l) => JSON.parse(l));
   assert.equal(lines.length, 2);
   assert.equal(lines[0].city, '渋谷区');
-  assert.equal(lines[1].town, '国場');
-  assert.equal(lines[1].banchi, 700);
+  assert.equal(lines[1].town, '安里');
+  assert.equal(lines[1].banchi, 123);
 });
 
 test('CLI: --help prints usage and exits 0', () => {
@@ -42,12 +42,12 @@ test('CLI: CSV mode appends split columns', () => {
   const file = path.join(dir, 'in.csv');
   fs.writeFileSync(
     file,
-    'name,address\n山田,〒902-0075 沖縄県那覇市字国場700-5\n佐藤,東京都渋谷区代々木1-1-1\n',
+    'name,address\n山田,〒900-0000 沖縄県那覇市字安里123-4\n佐藤,東京都渋谷区代々木1-1-1\n',
   );
   const out = run(['--csv', file]);
   const lines = out.trim().split('\r\n');
   assert.match(lines[0], /postal_code,prefecture,city,town/);
-  assert.match(lines[1], /902-0075,沖縄県,那覇市,国場,,700,5/);
+  assert.match(lines[1], /900-0000,沖縄県,那覇市,安里,,123,4/);
   assert.match(lines[2], /東京都,渋谷区,代々木,1,1,1/);
 });
 
